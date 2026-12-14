@@ -1258,20 +1258,20 @@ previewScene.background=new THREE.Color(0x0a1f14);
 previewScene.fog=new THREE.FogExp2(0x0a1f14,.012);
 const previewCam=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,80);
 {
-  previewScene.add(new THREE.AmbientLight(0xffffff,1.15));
-  previewScene.add(new THREE.HemisphereLight(0xeafff0,0x1d4d2e,2.1));
-  const key=new THREE.DirectionalLight(0xffffff,3.4);key.position.set(3,6,5);previewScene.add(key);
-  const fill=new THREE.DirectionalLight(0xd8ffe6,2.2);fill.position.set(-4,3,6);previewScene.add(fill);
-  const front=new THREE.PointLight(0xffffff,3.2,18,1.2);front.position.set(0,2.2,5.2);previewScene.add(front);
-  const spot=new THREE.SpotLight(0xbaffd2,3.6,18,.62,.45,1);spot.position.set(0,6.5,3.8);
+  previewScene.add(new THREE.AmbientLight(0xffffff,.22));
+  previewScene.add(new THREE.HemisphereLight(0xeafff0,0x1d4d2e,.5));
+  const key=new THREE.DirectionalLight(0xffffff,1.0);key.position.set(3,6,5);previewScene.add(key);
+  const fill=new THREE.DirectionalLight(0xd8ffe6,.35);fill.position.set(-4,3,6);previewScene.add(fill);
+  const front=new THREE.PointLight(0xffffff,.45,18,1.2);front.position.set(0,2.2,5.2);previewScene.add(front);
+  const spot=new THREE.SpotLight(0xbaffd2,.7,18,.62,.45,1);spot.position.set(0,6.5,3.8);
   spot.target.position.set(0,1.25,0);previewScene.add(spot);previewScene.add(spot.target);
-  const green=new THREE.PointLight(0x2eff8a,3.4,18,1.5);green.position.set(-3.4,2.6,2.4);previewScene.add(green);
-  const red=new THREE.PointLight(0xff3b2e,2.6,16,1.5);red.position.set(3.6,1.6,-2);previewScene.add(red);
+  const green=new THREE.PointLight(0x2eff8a,1.0,18,1.5);green.position.set(-3.4,2.6,2.4);previewScene.add(green);
+  const red=new THREE.PointLight(0xff3b2e,.75,16,1.5);red.position.set(3.6,1.6,-2);previewScene.add(red);
   const backdrop=new THREE.Mesh(new THREE.CircleGeometry(3.15,48),
     new THREE.MeshBasicMaterial({color:0x123d24,transparent:true,opacity:.9}));
   backdrop.position.set(0,1.72,-1.65);previewScene.add(backdrop);
   const floor=new THREE.Mesh(new THREE.CircleGeometry(2.5,40),
-    new THREE.MeshStandardMaterial({color:0x14532d,roughness:.2,metalness:.55,emissive:0x0b6b34,emissiveIntensity:1.35}));
+    new THREE.MeshStandardMaterial({color:0x14532d,roughness:.2,metalness:.55,emissive:0x0b6b34,emissiveIntensity:.5}));
   floor.rotation.x=-Math.PI/2;floor.position.y=-.02;previewScene.add(floor);
   [1.15,1.75,2.35].forEach((r,i)=>{
     const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.022,6,64),
@@ -1341,7 +1341,8 @@ function openDesign(){
   armL.sh.rotation.set(.06,0,.22);armR.sh.rotation.set(.06,0,-.22);
   armL.elbow.rotation.x=armR.elbow.rotation.x=-.3;
   postUniforms.uCell.value=IS_TOUCH?3.6:3.0;
-  postUniforms.uBoost.value=2.15;
+  postUniforms.uBoost.value=1.12;
+  renderer.toneMappingExposure=.94;
   designEl.classList.add('open');designEl.setAttribute('aria-hidden','false');
   refreshDesignUI();
 }
@@ -1351,6 +1352,7 @@ function closeDesign(save){
   scene.add(hero);hero.position.copy(heroPos);hero.rotation.y=heading;
   postUniforms.uCell.value=IS_TOUCH?6:5;
   postUniforms.uBoost.value=1;
+  renderer.toneMappingExposure=QUALITY[qualityIdx].exposure;
   designEl.classList.remove('open');designEl.setAttribute('aria-hidden','true');
 }
 document.getElementById('designBtn').addEventListener('click',openDesign);
